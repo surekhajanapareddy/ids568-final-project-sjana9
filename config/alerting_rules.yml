@@ -1,0 +1,91 @@
+
+# alerting_rules.yml
+# Alert rules for the Mistral-7B-Instruct RAG inference system.
+# Thresholds are derived from the M5 benchmark results and M6 SLA targets.
+
+groups:
+  - name: inference_alerts
+    rules:
+
+      # ── High error rate ────────────────────────────────────────────────
+      - alert: HighErrorRate
+        expr: |
+          rate(inference_errors_total[5m]) /
+          rate(inference_requests_total[5m]) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Error rate > 5% for 2 minutes"
+          description: >
+            The inference server error rate has exceeded 5% over a 5-minute
+            window. Likely causes: OOM on GPU, tokenizer failure, or
+            upstream ChromaDB unavailability.
+
+      # ── P99 latency SLA breach ─────────────────────────────────────────
+      - alert: HighP99Latency
+        expr: |
+          histogram_quantile(0.99,
+            rate(inference_request_duration_seconds_bucket[5m])
+          ) > 10.0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P99 inference latency > 10 s"
+          description: >
+            99th-percentile request latency exceeds 10 seconds. This
+            violates the SLA agreed in the M5 governance memo. Possible
+            causes: batch queue saturation, GPU thermal throttling, or
+            abnormally long prompts.
+
+      # ── Cache hit rate degradation ──────────────────────────────────────
+      - alert: LowCacheHitRate
+        expr: cache_hit_rate < 0.15
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "LRU cache hit rate < 15%"
+          description: >
+            The SHA-256-keyed LRU cache (M5 caching.py) hit rate has
+            fallen below 15%, suggesting high query diversity or cache
+            eviction pressure. Monitor GPU memory and consider increasing
+            cache capacity.
+
+      # ── Input embedding drift (C1–C4 integration signal) ───────────────
+      - alert: InputEmbeddingDrift
+        expr: input_embedding_drift_score > 0.15
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Input distribution drift detected (score > 0.15)"
+          description: >
+            The rolling cosine distance of incoming prompt embeddings from
+            the reference distribution exceeds 0.15. This is the threshold
+            identified in Component 4 drift analysis. Trigger retraining
+            review or RAG index refresh.
+
+      # ── RAG empty retrieval spike ──────────────────────────────────────
+      - alert: RAGEmptyRetrievalSpike
+        expr: rate(rag_retrieval_empty_total[10m]) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "RAG returning empty chunks > 10% of queries"
+          description: >
+            ChromaDB is returning zero relevant chunks for more than 10%
+            of queries. Stale knowledge base or embedding model mismatch.
+            Check ChromaDB health and re-index documents.
+
+      # ── Inference server down ──────────────────────────────────────────
+      - alert: InferenceServerDown
+        expr: up{job="llm_inference_server"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Inference server unreachable"
+          description: "Prometheus cannot scrape the FastAPI server. Check process health."

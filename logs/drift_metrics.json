@@ -1,0 +1,62 @@
+{
+  "reference_rows": 50000,
+  "production_windows": 6,
+  "features": [
+    "session_duration_s",
+    "query_token_count",
+    "num_retrieved_chunks",
+    "response_latency_s",
+    "cache_hit_flag",
+    "output_token_count"
+  ],
+  "final_psi": {
+    "session_duration_s": 0.4634,
+    "query_token_count": 0.391,
+    "num_retrieved_chunks": 0.603,
+    "response_latency_s": 1.3661,
+    "cache_hit_flag": 0.0485,
+    "output_token_count": 0.1151
+  },
+  "ks_tests": {
+    "session_duration_s": {
+      "ks_statistic": 0.2506,
+      "p_value": 0.0
+    },
+    "query_token_count": {
+      "ks_statistic": 0.251,
+      "p_value": 0.0
+    },
+    "num_retrieved_chunks": {
+      "ks_statistic": 0.3217,
+      "p_value": 0.0
+    },
+    "response_latency_s": {
+      "ks_statistic": 0.4234,
+      "p_value": 0.0
+    },
+    "cache_hit_flag": {
+      "ks_statistic": 0.1009,
+      "p_value": 0.0
+    },
+    "output_token_count": {
+      "ks_statistic": 0.1342,
+      "p_value": 0.0
+    }
+  },
+  "cosine_drift_by_window": [
+    2e-05,
+    0.00018,
+    0.00032,
+    0.00063,
+    0.0006,
+    0.00113
+  ],
+  "integrity_checks": {
+    "negative_latency_pct": 0.0002,
+    "zero_chunk_retrieval_pct": 0.0196,
+    "null_pct": 0.0,
+    "extreme_token_pct": 0.0
+  },
+  "top_drifted_feature": "response_latency_s",
+  "estimated_accuracy_drop_pct": 0.07
+}

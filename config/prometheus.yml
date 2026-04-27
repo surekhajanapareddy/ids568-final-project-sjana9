@@ -1,0 +1,28 @@
+
+# prometheus.yml
+# Prometheus scrape configuration for the ids568 Final Project.
+# Scrapes the FastAPI inference server (Component 1) and fires alerts
+# defined in alerting_rules.yml.
+
+global:
+  scrape_interval:     15s   # How often to scrape targets
+  evaluation_interval: 15s   # How often to evaluate alerting rules
+
+# Alerting rules file
+rule_files:
+  - "alerting_rules.yml"
+
+# Scrape configurations
+scrape_configs:
+
+  # ── FastAPI inference server (Milestone 5 server.py) ──────────────────
+  - job_name: "llm_inference_server"
+    static_configs:
+      - targets: ["localhost:8000"]   # Change to your server host:port
+    metrics_path: /metrics
+    scrape_interval: 10s
+
+  # ── Prometheus self-monitoring ─────────────────────────────────────────
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

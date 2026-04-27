@@ -1,0 +1,143 @@
+[
+  {
+    "event_id": "EVT-001",
+    "timestamp": "2026-02-10T09:00:00Z",
+    "event_type": "MODEL_REGISTRATION",
+    "actor": "sjana9",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.0",
+    "details": {
+      "source": "ids568-milestone5 initial deployment",
+      "quantization": "4-bit NF4",
+      "serving_stack": "FastAPI + HuggingFace Transformers",
+      "approved_by": "course_instructor",
+      "approval_channel": "milestone5_submission"
+    }
+  },
+  {
+    "event_id": "EVT-002",
+    "timestamp": "2026-02-18T14:30:00Z",
+    "event_type": "RAG_INDEX_CREATION",
+    "actor": "sjana9",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.0",
+    "details": {
+      "source": "ids568-milestone6 RAG pipeline deployment",
+      "vector_db": "ChromaDB",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "index_size_documents": "10M+ synthetic rows (M4 generate_data.py)",
+      "chunk_size": 512,
+      "chunk_overlap": 50,
+      "approved_by": "course_instructor",
+      "approval_channel": "milestone6_submission"
+    }
+  },
+  {
+    "event_id": "EVT-003",
+    "timestamp": "2026-02-18T16:00:00Z",
+    "event_type": "AGENT_DEPLOYMENT",
+    "actor": "sjana9",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.0",
+    "details": {
+      "agent_type": "ReAct multi-tool controller",
+      "tools": ["retriever", "summarizer"],
+      "max_tool_calls": 5,
+      "evaluation_traces": 10,
+      "groundedness_baseline": 0.61,
+      "approval_channel": "milestone6_submission"
+    }
+  },
+  {
+    "event_id": "EVT-004",
+    "timestamp": "2026-03-01T10:00:00Z",
+    "event_type": "MONITORING_ACTIVATION",
+    "actor": "sjana9",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.0",
+    "details": {
+      "monitoring_stack": "Prometheus + Grafana",
+      "metrics_added": [
+        "inference_request_duration_seconds",
+        "inference_errors_total",
+        "cache_hit_rate",
+        "rag_retrieval_duration_seconds",
+        "input_embedding_drift_score"
+      ],
+      "dashboard": "dashboards/grafana-export.json",
+      "alert_rules": "config/alerting_rules.yml",
+      "component": "Final Project Component 1"
+    }
+  },
+  {
+    "event_id": "EVT-005",
+    "timestamp": "2026-03-15T08:45:00Z",
+    "event_type": "MONITORING_ALERT_FIRED",
+    "actor": "prometheus_alertmanager",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.0",
+    "details": {
+      "alert_name": "InputEmbeddingDrift",
+      "drift_score": 0.112,
+      "threshold": 0.10,
+      "action_taken": "Drift detection analysis triggered (Component 4)",
+      "resolution": "Scheduled ChromaDB index refresh review"
+    }
+  },
+  {
+    "event_id": "EVT-006",
+    "timestamp": "2026-03-20T11:00:00Z",
+    "event_type": "DRIFT_ANALYSIS",
+    "actor": "sjana9",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.0",
+    "details": {
+      "analysis_script": "src/drift/drift_detection.py",
+      "top_drifted_feature": "num_retrieved_chunks",
+      "top_psi": 0.187,
+      "cosine_drift_score": 0.098,
+      "recommendation": "Monitor for 2 more windows; retraining/reindexing if PSI > 0.20",
+      "component": "Final Project Component 4"
+    }
+  },
+  {
+    "event_id": "EVT-007",
+    "timestamp": "2026-04-01T09:00:00Z",
+    "event_type": "AB_TEST_LAUNCHED",
+    "actor": "sjana9",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.0",
+    "details": {
+      "experiment_name": "reranked_rag_vs_baseline",
+      "variant_a": "baseline ChromaDB top-5 cosine",
+      "variant_b": "cross-encoder reranked top-10 → top-5",
+      "traffic_split": "50/50",
+      "primary_metric": "ROUGE-L groundedness",
+      "specification": "docs/experiment-specification.md",
+      "component": "Final Project Component 2"
+    }
+  },
+  {
+    "event_id": "EVT-008",
+    "timestamp": "2026-04-15T14:00:00Z",
+    "event_type": "AB_TEST_COMPLETED",
+    "actor": "sjana9",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.0",
+    "details": {
+      "experiment_name": "reranked_rag_vs_baseline",
+      "result": "SHIP_B",
+      "groundedness_lift": "+5.2 pp",
+      "p_value": 0.0021,
+      "latency_delta_s": 0.297,
+      "memo": "docs/recommendation-memo.md",
+      "next_action": "Deploy reranker to production; update model card groundedness baseline to 0.66"
+    }
+  },
+  {
+    "event_id": "EVT-009",
+    "timestamp": "2026-04-20T10:00:00Z",
+    "event_type": "MODEL_VERSION_UPDATE",
+    "actor": "sjana9",
+    "model_version": "mistral-7b-instruct-v0.3-nf4-m5-v1.1",
+    "details": {
+      "change": "Added cross-encoder reranker (ms-marco-MiniLM-L-6-v2) to RAG pipeline",
+      "previous_groundedness": 0.61,
+      "new_groundedness": 0.66,
+      "approved_by": "course_instructor",
+      "triggered_by": "EVT-008 A/B test result"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "n_per_arm": 91,
+  "variant_A": {
+    "groundedness_mean": 0.612,
+    "groundedness_std": 0.0899,
+    "latency_mean_s": 2.233,
+    "latency_p99_s": 3.624
+  },
+  "variant_B": {
+    "groundedness_mean": 0.6659,
+    "groundedness_std": 0.1211,
+    "latency_mean_s": 2.661,
+    "latency_p99_s": 3.801
+  },
+  "statistics": {
+    "t_statistic": 3.3885,
+    "p_value_one_sided": 0.00044,
+    "cohens_d": 0.5051,
+    "diff_mean": 0.0539,
+    "ci_95_low": 0.0229,
+    "ci_95_high": 0.0849,
+    "statistically_significant": true,
+    "latency_delta_s": 0.428,
+    "latency_guardrail_ok": true
+  },
+  "decision": "SHIP_B"
+}
