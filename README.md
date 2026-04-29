@@ -24,7 +24,7 @@ The five components of this project instrument, evaluate, document, monitor, and
 | Component | Deliverables |
 |---|---|
 | **C1: Production Monitoring Dashboard** | [instrumentation.py](src/monitoring/instrumentation.py) · [prometheus.yml](config/prometheus.yml) · [alerting_rules.yml](config/alerting_rules.yml) · [grafana-export.json](dashboards/grafana-export.json) · [dashboard-interpretation.md](docs/dashboard-interpretation.md) |
-| **C2: A/B Test Design & Simulation** | [simulation.py](src/ab_test/simulation.py) · [experiment-specification.md](docs/experiment-specification.md) · [recommendation-memo.md](docs/recommendation-memo.md) · [ab_test_results.json](results/ab_test_results.json) |
+| **C2: A/B Test Design & Simulation** | [simulation.py](src/ab_test/simulation.py) · [ab_analysis.ipynb](notebooks/ab_analysis.ipynb) · [experiment-specification.md](docs/experiment-specification.md) · [recommendation-memo.md](docs/recommendation-memo.md) · [ab_test_results.json](results/ab_test_results.json) |
 | **C3: Model Card & Governance Packet** | [model-card.md](docs/model-card.md) · [risk-register.md](docs/risk-register.md) · [lineage-diagram.png](docs/lineage-diagram.png) · [audit-trail.json](logs/audit-trail.json) |
 | **C4: Data Integrity & Drift Detection** | [drift_detection.py](src/drift/drift_detection.py) · [drift_overview.png](visualizations/drift_overview.png) · [psi_by_feature.png](visualizations/psi_by_feature.png) · [embedding_drift.png](visualizations/embedding_drift.png) · [drift-diagnostic-report.md](docs/drift-diagnostic-report.md) |
 | **C5: AI Risk Assessment** | [governance-review.md](docs/governance-review.md) · [risk-matrix.md](docs/risk-matrix.md) · [system-boundary-diagram.png](docs/system-boundary-diagram.png) · [cto-memo.md](docs/cto-memo.md) |
@@ -54,6 +54,8 @@ ids568-final-project-sjana9/
 │   ├── risk-matrix.md              # C5 risk matrix
 │   ├── system-boundary-diagram.png # C5 system diagram
 │   └── cto-memo.md                 # C5 CTO memo
+├── notebooks/
+│   └── ab_analysis.ipynb           # C2 statistical analysis & visualizations
 ├── dashboards/
 │   └── grafana-export.json         # Grafana dashboard (import directly)
 ├── config/
