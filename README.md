@@ -1,8 +1,8 @@
 # ids568-final-project-sjana9
 
-**MLOps Course — Module 8 Final Project**  
-**Monitoring, Governance & Reflection**  
-**Author**: Surekha Janapareddy (sjana9)
+MLOps Course - Module 8 Final Project 
+Monitoring, Governance & Reflection
+Author*: Surekha Janapareddy (sjana9)
 
 ---
 
