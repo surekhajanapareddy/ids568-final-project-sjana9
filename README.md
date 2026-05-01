@@ -117,7 +117,7 @@ python src/ab_test/simulation.py
 # Results saved to results/ab_test_results.json
 ```
 
-### 4. Generate Drift Visualizations
+### 4. Generate  Drift Visualizations
 
 ```bash
 python src/drift/drift_detection.py
